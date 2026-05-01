@@ -1,0 +1,18 @@
+[Unit]
+Description=UID NRI Plugin - inject uid/gid mappings for rootless HPC containers
+Documentation=https://github.com/converged-computing/usernetes
+# Must be ready before containerd starts so NRI can discover it
+Before=containerd.service
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/opt/nri/plugins/00-uid-mapper
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=uid-nri-plugin
+
+[Install]
+WantedBy=multi-user.target
